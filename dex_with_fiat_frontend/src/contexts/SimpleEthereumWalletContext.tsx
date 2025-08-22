@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { ETHEREUM_CHAIN_CONFIG, MORPH_CHAINS } from '@/lib/ethereum';
+import { ETHEREUM_CHAIN_CONFIG, KNOWN_CHAINS } from '@/lib/ethereum';
 
 interface SimpleEthereumWalletConnection {
     address: string;
@@ -13,7 +13,7 @@ interface SimpleEthereumWalletContextType {
     connection: SimpleEthereumWalletConnection;
     connect: () => Promise<void>;
     disconnect: () => void;
-    switchToMorph: () => Promise<boolean>;
+    switchToMantle: () => Promise<boolean>;
     isConnecting: boolean;
     error: string | null;
 }
@@ -91,7 +91,7 @@ export function SimpleEthereumWalletProvider({ children }: SimpleEthereumWalletP
         localStorage.removeItem('ethereum_wallet_address');
     };
 
-    const switchToMorph = async (): Promise<boolean> => {
+    const switchToMantle = async (): Promise<boolean> => {
         const ethereum = (window as Window & { ethereum?: EthereumProvider }).ethereum;
 
         if (!ethereum) {
@@ -114,7 +114,8 @@ export function SimpleEthereumWalletProvider({ children }: SimpleEthereumWalletP
             const error = switchError as { code?: number };
             if (error.code === 4902) {
                 try {
-                    const targetChain = ETHEREUM_CHAIN_CONFIG.chainId === MORPH_CHAINS.MAINNET.id ? MORPH_CHAINS.MAINNET : MORPH_CHAINS.HOLESKY;
+                    // Build metadata from KNOWN_CHAINS when possible; default to Mantle Sepolia
+                    const targetChain = KNOWN_CHAINS.MANTLE_SEPOLIA;
 
                     await ethereum.request({
                         method: 'wallet_addEthereumChain',
@@ -133,13 +134,13 @@ export function SimpleEthereumWalletProvider({ children }: SimpleEthereumWalletP
 
                     return true;
                 } catch (addError) {
-                    console.error('Failed to add Morph network:', addError);
-                    setError('Failed to add Morph network to MetaMask');
+                    console.error('Failed to add target network:', addError);
+                    setError('Failed to add target network to MetaMask');
                     return false;
                 }
             } else {
-                console.error('Failed to switch to Morph network:', switchError);
-                setError('Failed to switch to Morph network');
+                console.error('Failed to switch network:', switchError);
+                setError('Failed to switch network');
                 return false;
             }
         }
@@ -160,7 +161,7 @@ export function SimpleEthereumWalletProvider({ children }: SimpleEthereumWalletP
         connection,
         connect,
         disconnect,
-        switchToMorph,
+        switchToMantle,
         isConnecting,
         error,
     };

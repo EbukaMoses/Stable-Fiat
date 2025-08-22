@@ -1,7 +1,16 @@
 import { readContract } from 'wagmi/actions';
-import { parseUnits, formatUnits, createWalletClient, custom, publicActions } from 'viem';
-import { morphHolesky } from 'viem/chains';
+import { parseUnits, formatUnits, createWalletClient, custom, publicActions, defineChain } from 'viem';
 import { USDT_ABI, FIAT_BRIDGE_ABI, ETHEREUM_CONTRACTS, ETHEREUM_TOKENS } from './ethereum';
+// Mantle Sepolia chain def (5003) as default target
+const mantleSepolia = defineChain({
+    id: 5003,
+    name: 'Mantle Sepolia',
+    nativeCurrency: { decimals: 18, name: 'Ether', symbol: 'ETH' },
+    rpcUrls: { default: { http: ['https://rpc.sepolia.mantle.xyz'] } },
+    blockExplorers: { default: { name: 'Mantle Sepolia Explorer', url: 'https://sepolia.mantlescan.xyz' } },
+});
+
+const targetChain = mantleSepolia;
 import { wagmiConfig } from './wagmiConfig';
 
 // Types
@@ -145,7 +154,7 @@ export async function approveEthereumToken(
         }
 
         const walletClient = createWalletClient({
-            chain: morphHolesky,
+            chain: targetChain,
             transport: custom(ethereum),
             account: userAddress,
         }).extend(publicActions);
@@ -254,7 +263,7 @@ export async function initiateEthereumFiatTransaction(
 
         // Create wallet client
         const walletClient = createWalletClient({
-            chain: morphHolesky,
+            chain: targetChain,
             transport: custom(ethereum),
             account: userAddress,
         }).extend(publicActions);

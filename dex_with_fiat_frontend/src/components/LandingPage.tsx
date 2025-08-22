@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Shield, Zap, Globe, CheckCircle, Play, Lock, Smartphone, Code, Mail, MapPin, Phone, Github, Twitter, Linkedin, Star, BarChart3, Network, Cpu, FileText, HelpCircle, MessageSquare } from 'lucide-react';
+import { ArrowRight, Shield, Zap, Globe, CheckCircle, Play, Lock, Code, Mail, MapPin, Phone, Github, Twitter, Linkedin, Star, Network, Cpu, FileText, HelpCircle, MessageSquare } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 interface FeatureCardProps {
@@ -89,21 +89,21 @@ export default function LandingPage() {
 
     const features = [
         {
-            icon: Shield,
-            title: "Bank-Grade Security",
-            description: "Multi-signature smart contracts with formal verification, hardware security modules, and real-time fraud detection systems.",
+            icon: Network,
+            title: "Cross-Chain Bridging",
+            description: "Seamlessly bridge assets between 15+ blockchains using Chainlink CCIP. Connect Ethereum, Polygon, Arbitrum, and more with enterprise-grade security.",
             delay: 200
         },
         {
             icon: Zap,
-            title: "Lightning Processing",
-            description: "Sub-30 second transaction processing with automatic market making and dynamic liquidity optimization across multiple DEXs.",
+            title: "Instant Fiat Conversion",
+            description: "Convert crypto to fiat in under 30 seconds. Direct bank transfers with real-time exchange rates and minimal slippage across 50+ currencies.",
             delay: 400
         },
         {
-            icon: Globe,
-            title: "Global Infrastructure",
-            description: "Integrated with 200+ banking networks across 50+ countries with regulatory compliance and local currency support.",
+            icon: Shield,
+            title: "Multi-Signature Security",
+            description: "Bank-grade security with multi-signature smart contracts, formal verification, and real-time fraud detection powered by AI.",
             delay: 600
         },
         {
@@ -113,15 +113,15 @@ export default function LandingPage() {
             delay: 800
         },
         {
-            icon: Smartphone,
-            title: "Mobile-First Design",
-            description: "Progressive web app with offline capabilities, biometric authentication, and seamless cross-device synchronization.",
+            icon: Globe,
+            title: "Global Infrastructure",
+            description: "Integrated with 200+ banking networks across 50+ countries with regulatory compliance and local currency support.",
             delay: 1000
         },
         {
             icon: Code,
-            title: "Open Source",
-            description: "Fully audited smart contracts with transparent fee structures and community-driven governance mechanisms.",
+            title: "Open Source Protocol",
+            description: "Fully audited smart contracts with transparent fee structures, community governance, and composable DeFi integrations.",
             delay: 1200
         }
     ];
@@ -130,25 +130,25 @@ export default function LandingPage() {
         {
             number: 1,
             title: "Connect & Verify",
-            description: "Link your MetaMask wallet or any Web3-compatible wallet. Complete KYC verification for regulatory compliance and enhanced security features.",
+            description: "Connect your Web3 wallet (MetaMask, WalletConnect, Coinbase Wallet). Enable cross-chain permissions for seamless bridging across supported networks.",
             delay: 800
         },
         {
             number: 2,
-            title: "Select & Configure",
-            description: "Choose from 15+ supported cryptocurrencies on Morph network including ETH, USDC, USDT. Set conversion parameters and slippage tolerance.",
+            title: "Bridge & Convert",
+            description: "Use Chainlink CCIP to bridge assets from any supported chain to Mantle. Then convert to fiat using our AI-powered optimization engine for best rates.",
             delay: 1000
         },
         {
             number: 3,
-            title: "Execute & Receive",
-            description: "Smart contracts automatically execute conversion at optimal rates. Funds arrive in your bank account within 30 seconds to 24 hours depending on your bank.",
+            title: "Smart Execution",
+            description: "Smart contracts automatically execute at optimal rates across multiple DEXs and liquidity sources. Cross-chain MEV protection included.",
             delay: 1200
         },
         {
             number: 4,
-            title: "Track & Manage",
-            description: "Real-time transaction monitoring with detailed analytics, tax reporting tools, and automated compliance documentation.",
+            title: "Instant Settlement",
+            description: "Receive fiat in your bank account within minutes. Real-time tracking, tax reporting, and compliance documentation automated.",
             delay: 1400
         }
     ];
@@ -163,50 +163,56 @@ export default function LandingPage() {
                     <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl animate-pulse delay-1000"></div>
                 </div>
 
-                <div className={`relative z-10 text-center max-w-4xl mx-auto transform transition-all duration-1000 ${heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
+                <div className={`relative z-10 text-center max-w-5xl mx-auto transform transition-all duration-1000 ${heroVisible ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
                     <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-                        Crypto to <span className="text-blue-400">Fiat</span><br />
-                        <span className="text-gray-300">Simplified</span>
+                        <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Cross-Chain</span> DeFi<br />
+                        <span className="text-gray-300">Made Simple</span>
                     </h1>
 
-                    <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
-                        Convert your cryptocurrency to fiat currency instantly with our AI-powered chat interface.
-                        Secure, fast, and completely decentralized.
+                    <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto leading-relaxed">
+                        Bridge assets across chains with <span className="text-blue-400 font-semibold">Chainlink CCIP</span> and convert to fiat instantly.
+                        All through an AI-powered chat interface on Mantle Network.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
                         <button
                             onClick={handleGetStarted}
-                            className="group flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-blue-500/25"
+                            className="group flex items-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-blue-500/25"
                         >
                             <Play className="w-5 h-5" />
-                            <span>Start Converting</span>
+                            <span>Launch DeFi Hub</span>
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
                         </button>
 
-                        <div className="text-sm text-gray-400 flex items-center space-x-2">
-                            <CheckCircle className="w-4 h-4 text-green-400" />
-                            <span>No registration required</span>
+                        <div className="flex items-center space-x-4 text-sm text-gray-400">
+                            <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-400" />
+                                <span>Non-custodial</span>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                                <CheckCircle className="w-4 h-4 text-green-400" />
+                                <span>CCIP Powered</span>
+                            </div>
                         </div>
                     </div>
 
                     {/* Stats */}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-blue-400 mb-2">99.8%</div>
-                            <div className="text-sm text-gray-400">Success Rate</div>
+                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">15+</div>
+                            <div className="text-sm text-gray-400">Supported Chains</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-blue-400 mb-2">&lt;30s</div>
-                            <div className="text-sm text-gray-400">Avg Processing</div>
+                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">&lt;30s</div>
+                            <div className="text-sm text-gray-400">Bridge Time</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-blue-400 mb-2">24/7</div>
-                            <div className="text-sm text-gray-400">Available</div>
+                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">$50M+</div>
+                            <div className="text-sm text-gray-400">Volume Bridged</div>
                         </div>
                         <div className="text-center">
-                            <div className="text-3xl font-bold text-blue-400 mb-2">$50M+</div>
-                            <div className="text-sm text-gray-400">Volume Processed</div>
+                            <div className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-2">99.9%</div>
+                            <div className="text-sm text-gray-400">Uptime</div>
                         </div>
                     </div>
                 </div>
@@ -216,9 +222,9 @@ export default function LandingPage() {
             <section className="py-20 px-4">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">Why Choose Our Platform</h2>
-                        <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-                            Built for the future of finance with cutting-edge blockchain technology
+                        <h2 className="text-4xl font-bold mb-4">Why Choose Our Web3 Platform</h2>
+                        <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                            The most advanced cross-chain DeFi infrastructure powered by Chainlink CCIP and Mantle Network
                         </p>
                     </div>
 
@@ -234,32 +240,32 @@ export default function LandingPage() {
             <section className="py-20 px-4 bg-gray-800/20">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">Built on Cutting-Edge Technology</h2>
+                        <h2 className="text-4xl font-bold mb-4">Powered by Leading Web3 Infrastructure</h2>
                         <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                            Our platform leverages the latest in blockchain infrastructure and financial technology
+                            Built on battle-tested protocols and cutting-edge blockchain technology for maximum security and performance
                         </p>
                     </div>
 
                     <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50">
+                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
                             <Network className="w-12 h-12 text-blue-400 mx-auto mb-4" />
-                            <h3 className="text-lg font-semibold mb-2">Morph L2</h3>
-                            <p className="text-gray-300 text-sm">High-throughput Layer 2 solution with minimal gas fees</p>
+                            <h3 className="text-lg font-semibold mb-2">Chainlink CCIP</h3>
+                            <p className="text-gray-300 text-sm">Cross-chain interoperability protocol for secure asset bridging</p>
                         </div>
-                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50">
-                            <Cpu className="w-12 h-12 text-blue-400 mx-auto mb-4" />
-                            <h3 className="text-lg font-semibold mb-2">AI-Powered</h3>
-                            <p className="text-gray-300 text-sm">Machine learning for optimal routing and pricing</p>
+                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50 hover:border-purple-500/50 transition-all duration-300">
+                            <Shield className="w-12 h-12 text-purple-400 mx-auto mb-4" />
+                            <h3 className="text-lg font-semibold mb-2">Mantle L2</h3>
+                            <p className="text-gray-300 text-sm">High-performance Layer 2 with minimal gas fees and fast finality</p>
                         </div>
-                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50">
-                            <Lock className="w-12 h-12 text-blue-400 mx-auto mb-4" />
+                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50 hover:border-green-500/50 transition-all duration-300">
+                            <Cpu className="w-12 h-12 text-green-400 mx-auto mb-4" />
+                            <h3 className="text-lg font-semibold mb-2">AI-Optimized</h3>
+                            <p className="text-gray-300 text-sm">Machine learning for optimal routing, MEV protection, and pricing</p>
+                        </div>
+                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50 hover:border-yellow-500/50 transition-all duration-300">
+                            <Lock className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
                             <h3 className="text-lg font-semibold mb-2">Zero-Knowledge</h3>
-                            <p className="text-gray-300 text-sm">Privacy-preserving transaction processing</p>
-                        </div>
-                        <div className="text-center p-6 bg-gray-800/30 rounded-xl border border-gray-700/50">
-                            <BarChart3 className="w-12 h-12 text-blue-400 mx-auto mb-4" />
-                            <h3 className="text-lg font-semibold mb-2">Real-Time Analytics</h3>
-                            <p className="text-gray-300 text-sm">Advanced monitoring and optimization systems</p>
+                            <p className="text-gray-300 text-sm">Privacy-preserving transactions with regulatory compliance</p>
                         </div>
                     </div>
                 </div>
@@ -269,29 +275,35 @@ export default function LandingPage() {
             <section className="py-20 px-4">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">Supported Assets & Networks</h2>
+                        <h2 className="text-4xl font-bold mb-4">Cross-Chain Assets & Networks</h2>
                         <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-                            Convert from major cryptocurrencies to over 50 fiat currencies worldwide
+                            Bridge from any supported chain and convert to 50+ fiat currencies worldwide
                         </p>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-12">
                         <div>
-                            <h3 className="text-2xl font-semibold mb-6">Cryptocurrencies</h3>
+                            <h3 className="text-2xl font-semibold mb-6 flex items-center">
+                                <Network className="w-6 h-6 mr-3 text-blue-400" />
+                                Supported Networks
+                            </h3>
                             <div className="grid grid-cols-2 gap-4">
-                                {['ETH', 'USDC', 'USDT', 'DAI', 'WETH', 'LINK', 'UNI', 'AAVE'].map((token) => (
-                                    <div key={token} className="flex items-center space-x-3 p-3 bg-gray-800/30 rounded-lg">
-                                        <div className="w-8 h-8 bg-blue-600/20 rounded-full flex items-center justify-center">
-                                            <span className="text-blue-400 font-bold text-sm">{token.slice(0, 2)}</span>
+                                {['Ethereum', 'Polygon', 'Arbitrum', 'Optimism', 'Base', 'Avalanche', 'BSC', 'Mantle'].map((network) => (
+                                    <div key={network} className="flex items-center space-x-3 p-3 bg-gray-800/30 rounded-lg border border-gray-700/30 hover:border-blue-500/30 transition-all duration-200">
+                                        <div className="w-8 h-8 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-full flex items-center justify-center">
+                                            <span className="text-blue-400 font-bold text-sm">{network.slice(0, 2)}</span>
                                         </div>
-                                        <span className="font-medium">{token}</span>
+                                        <span className="font-medium">{network}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
 
                         <div>
-                            <h3 className="text-2xl font-semibold mb-6">Fiat Currencies</h3>
+                            <h3 className="text-2xl font-semibold mb-6 flex items-center">
+                                <Globe className="w-6 h-6 mr-3 text-green-400" />
+                                Fiat Currencies
+                            </h3>
                             <div className="grid grid-cols-2 gap-4">
                                 {[
                                     { code: 'USD', name: 'US Dollar' },
@@ -303,8 +315,8 @@ export default function LandingPage() {
                                     { code: 'AUD', name: 'Australian Dollar' },
                                     { code: 'CHF', name: 'Swiss Franc' }
                                 ].map((currency) => (
-                                    <div key={currency.code} className="p-3 bg-gray-800/30 rounded-lg">
-                                        <div className="font-medium">{currency.code}</div>
+                                    <div key={currency.code} className="p-3 bg-gray-800/30 rounded-lg border border-gray-700/30 hover:border-green-500/30 transition-all duration-200">
+                                        <div className="font-medium text-green-400">{currency.code}</div>
                                         <div className="text-gray-400 text-sm">{currency.name}</div>
                                     </div>
                                 ))}
@@ -386,9 +398,9 @@ export default function LandingPage() {
             <section className="py-20 px-4 bg-gray-800/30">
                 <div className="max-w-4xl mx-auto">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4">How It Works</h2>
+                        <h2 className="text-4xl font-bold mb-4">How Cross-Chain DeFi Works</h2>
                         <p className="text-xl text-gray-300">
-                            Three simple steps to convert your crypto to fiat
+                            Four simple steps to bridge assets and convert to fiat seamlessly
                         </p>
                     </div>
 
@@ -403,9 +415,9 @@ export default function LandingPage() {
             {/* Early Access Form */}
             <section className="py-20 px-4">
                 <div className="max-w-2xl mx-auto text-center">
-                    <h2 className="text-4xl font-bold mb-4">Get Early Access</h2>
+                    <h2 className="text-4xl font-bold mb-4">Join the DeFi Revolution</h2>
                     <p className="text-xl text-gray-300 mb-8">
-                        Join thousands of users already converting crypto to fiat seamlessly
+                        Experience the future of cross-chain finance with our cutting-edge Web3 platform
                     </p>
 
                     {!isSubmitted ? (
@@ -420,15 +432,15 @@ export default function LandingPage() {
                             />
                             <button
                                 type="submit"
-                                className="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 whitespace-nowrap"
+                                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 px-6 py-3 rounded-lg font-semibold transition-all duration-300 hover:scale-105 whitespace-nowrap"
                             >
-                                Get Started
+                                Launch App
                             </button>
                         </form>
                     ) : (
                         <div className="flex items-center justify-center space-x-2 text-green-400">
                             <CheckCircle className="w-6 h-6" />
-                            <span className="text-lg">Welcome aboard! Redirecting to chat...</span>
+                            <span className="text-lg">Welcome to the future! Launching DeFi Hub...</span>
                         </div>
                     )}
 
@@ -477,8 +489,8 @@ export default function LandingPage() {
                                 <a href="#" className="block text-gray-400 hover:text-white transition-colors">
                                     API Documentation
                                 </a>
-                                <a href="#" className="block text-gray-400 hover:text-white transition-colors">
-                                    Supported Assets
+                                <a href="/ccip" className="block text-gray-400 hover:text-white transition-colors">
+                                    CCIP Bridge
                                 </a>
                                 <a href="#" className="block text-gray-400 hover:text-white transition-colors">
                                     Fee Structure
@@ -552,7 +564,7 @@ export default function LandingPage() {
                                 <span className="text-gray-400 text-sm">Powered by</span>
                                 <div className="flex items-center space-x-2">
                                     <div className="w-6 h-6 bg-blue-600 rounded-full"></div>
-                                    <span className="text-sm font-semibold">Morph L2</span>
+                                    <span className="text-sm font-semibold">Mantle L2</span>
                                 </div>
                             </div>
                         </div>

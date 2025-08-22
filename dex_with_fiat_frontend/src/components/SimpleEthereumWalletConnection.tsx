@@ -4,7 +4,7 @@ import React from 'react';
 import { Wallet, Network, Shield, User, Copy, LogOut, Sun, Moon } from 'lucide-react';
 import { useSimpleEthereumWallet } from '@/contexts/SimpleEthereumWalletContext';
 import { useTheme } from '@/contexts/ThemeContext';
-import { ETHEREUM_CHAIN_CONFIG, MORPH_CHAINS } from '@/lib/ethereum';
+import { ETHEREUM_CHAIN_CONFIG, KNOWN_CHAINS } from '@/lib/ethereum';
 
 interface SimpleEthereumWalletConnectionProps {
     onOpenFiatModal?: () => void;
@@ -12,7 +12,7 @@ interface SimpleEthereumWalletConnectionProps {
 }
 
 export default function SimpleEthereumWalletConnection({ }: SimpleEthereumWalletConnectionProps) {
-    const { connection, connect, disconnect, switchToMorph, isConnecting, error } = useSimpleEthereumWallet();
+    const { connection, connect, disconnect, switchToMantle, isConnecting, error } = useSimpleEthereumWallet();
     const { isDarkMode, toggleDarkMode } = useTheme();
 
     const formatAddress = (address: string) => {
@@ -22,10 +22,8 @@ export default function SimpleEthereumWalletConnection({ }: SimpleEthereumWallet
 
     const getNetworkName = (chainId?: number) => {
         switch (chainId) {
-            case MORPH_CHAINS.MAINNET.id:
-                return 'Morph Mainnet';
-            case MORPH_CHAINS.HOLESKY.id:
-                return 'Morph Holesky';
+            case KNOWN_CHAINS.MANTLE_SEPOLIA.id:
+                return 'Mantle Sepolia';
             case 1:
                 return 'Ethereum Mainnet';
             case 11155111:
@@ -40,7 +38,7 @@ export default function SimpleEthereumWalletConnection({ }: SimpleEthereumWallet
     };
 
     const handleSwitchNetwork = async () => {
-        const success = await switchToMorph();
+        const success = await switchToMantle();
         if (success) {
             // Optionally refresh the connection
             window.location.reload();

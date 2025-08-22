@@ -27,7 +27,7 @@ DEX-CHAT combines the power of AI conversation flows with blockchain technology 
 The project consists of two main components:
 
 ### 1. Smart Contracts (`/contracts`)
-- **Blockchain**: Morph Holesky Testnet
+- **Blockchain**: Mantle Sepolia
 - **Main Contract**: FiatBridge.sol - Handles USDT to fiat conversions
 - **Framework**: Foundry for development, testing, and deployment
 - **Key Features**: Multi-token support, fee management, liquidity pools
@@ -56,12 +56,12 @@ The project consists of two main components:
 - **Solidity ^0.8.19** - Smart contract language
 - **Foundry** - Development toolkit
 - **OpenZeppelin** - Security libraries
-- **Morph Holesky** - Testnet deployment
+- **Mantle Sepolia** - Testnet deployment
 
 ### APIs & Services
 - **Google Gemini AI** - Conversational AI
 - **Paystack API** - Nigerian payment processing
-- **Morph RPC** - Blockchain connectivity
+- **Mantle RPC** - Blockchain connectivity
 
 ## Technology Stack
 
@@ -124,9 +124,6 @@ NEXT_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
 # Wallet Authentication
 NEXT_PUBLIC_PRIVY_APP_ID=your_privy_app_id
 
-# Blockchain Configuration
-NEXT_PUBLIC_CHAIN_ID=2810
-NEXT_PUBLIC_RPC_URL=https://rpc-holesky.morphl2.io
 
 # Contract Addresses
 NEXT_PUBLIC_USDT_ADDRESS=0x3Dc887F12aF3565A2D28FC06492Aa698E6313Cf7
@@ -213,10 +210,6 @@ function initiateOfframp(
 ) external;
 ```
 
-### Contract Addresses (Morph Holesky)
-
-- **USDT Token**: `0x3Dc887F12aF3565A2D28FC06492Aa698E6313Cf7`
-- **FiatBridge**: `0xf59Dd62E5721425ca86666060dD66B8d4fA5E900`
 
 ## Banking Integration
 
@@ -315,7 +308,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Acknowledgments
 
-- **Morph Network** - For providing the L2 infrastructure
 - **Paystack** - For Nigerian payment processing
 - **Google Gemini** - For AI conversation capabilities
 - **Privy** - For seamless wallet authentication

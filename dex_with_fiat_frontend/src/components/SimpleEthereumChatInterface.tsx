@@ -10,6 +10,7 @@ import SimpleEthereumWalletConnection from './SimpleEthereumWalletConnection';
 import ChatMessages from './ChatMessages';
 import ChatInput from './ChatInput';
 import SimpleEthereumFiatModal from './SimpleEthereumFiatModal';
+import CCIPBridgeModal from './CCIPBridgeModal';
 import ChatHistorySidebar from './ChatHistorySidebar';
 import { Menu, X } from 'lucide-react';
 
@@ -19,6 +20,7 @@ export default function SimpleEthereumChatInterface() {
     const { messages, isLoading, sendMessage, clearChat, loadChatSession, setTransactionReadyCallback, addMessage } = useChat();
     const { } = useChatHistory(); // Initialize chat history hook
     const [showFiatModal, setShowFiatModal] = useState(false);
+    const [showBridgeModal, setShowBridgeModal] = useState(false);
     const [autoTriggeredData, setAutoTriggeredData] = useState<TransactionData | null>(null);
     const [showMobileSidebar, setShowMobileSidebar] = useState(false);
 
@@ -47,7 +49,7 @@ export default function SimpleEthereumChatInterface() {
             if (balances.length === 0) {
                 portfolioMessage += `Unable to retrieve USDT balance from your wallet.\n\n`;
                 portfolioMessage += `**Supported Stablecoin:** USDT only\n`;
-                portfolioMessage += `**Contract Address:** \`0x3Dc887F12aF3565A2D28FC06492Aa698E6313Cf7\``;
+                portfolioMessage += `**Contract Address:** \`${process.env.NEXT_PUBLIC_USDT_ADDRESS || '0xdB631831f9007501ddC20A1714356146ef5aAa0b'}\``;
             } else {
                 portfolioMessage += `**Stablecoin Holdings:**\n`;
                 for (const balance of balances) {
@@ -63,7 +65,7 @@ export default function SimpleEthereumChatInterface() {
                 if (totalHoldings === 0) {
                     portfolioMessage += `\n**No USDT balance found**\n`;
                     portfolioMessage += `To use this service, you need USDT tokens in your wallet.\n`;
-                    portfolioMessage += `**USDT Contract:** \`0x3Dc887F12aF3565A2D28FC06492Aa698E6313Cf7\`\n\n`;
+                    portfolioMessage += `**USDT Contract:** \`${process.env.NEXT_PUBLIC_USDT_ADDRESS || '0xdB631831f9007501ddC20A1714356146ef5aAa0b'}\`\n\n`;
                     portfolioMessage += `**How to get USDT:**\n`;
                     portfolioMessage += `• Transfer USDT to your wallet\n`;
                     portfolioMessage += `• Bridge USDT from another network\n`;
@@ -103,7 +105,7 @@ export default function SimpleEthereumChatInterface() {
             const errorMessage = {
                 id: Date.now().toString(),
                 role: 'assistant' as const,
-                content: `**USDT Portfolio Check Failed**\n\nSorry, I encountered an issue retrieving your USDT balance: ${error instanceof Error ? error.message : 'Unknown error'}.\n\nThis might be due to:\n• Network connectivity issues\n• Wallet connection problems\n• USDT contract interaction issues\n\n**USDT Contract Address:** \`0x3Dc887F12aF3565A2D28FC06492Aa698E6313Cf7\`\n\nPlease try again or contact support if the problem persists.`,
+                content: `**USDT Portfolio Check Failed**\n\nSorry, I encountered an issue retrieving your USDT balance: ${error instanceof Error ? error.message : 'Unknown error'}.\n\nThis might be due to:\n• Network connectivity issues\n• Wallet connection problems\n• USDT contract interaction issues\n\n**USDT Contract Address:** \`${process.env.NEXT_PUBLIC_USDT_ADDRESS || '0xdB631831f9007501ddC20A1714356146ef5aAa0b'}\`\n\nPlease try again or contact support if the problem persists.`,
                 timestamp: new Date(),
                 metadata: {
                     suggestedActions: [
@@ -146,6 +148,9 @@ export default function SimpleEthereumChatInterface() {
 
             case 'confirm_fiat':
                 setShowFiatModal(true);
+                break;
+            case 'ccip_bridge':
+                setShowBridgeModal(true);
                 break;
 
             case 'cancel':
@@ -298,6 +303,10 @@ Thank you for using our service. Is there anything else I can help you with toda
                 }}
                 onExecute={handleFiatExecute}
                 initialData={autoTriggeredData || undefined}
+            />
+            <CCIPBridgeModal
+                isOpen={showBridgeModal}
+                onClose={() => setShowBridgeModal(false)}
             />
         </div>
     );

@@ -144,10 +144,10 @@ export const FIAT_BRIDGE_ABI = [
     }
 ] as const;
 
-// Contract Addresses (Deployed on Morph Blockchain)
+// Contract Addresses (Deployed; defaults to Mantle Sepolia if env not set)
 export const ETHEREUM_CONTRACTS = {
-    USDT: process.env.NEXT_PUBLIC_USDT_ADDRESS as `0x${string}`,
-    FIAT_BRIDGE: process.env.NEXT_PUBLIC_FIAT_BRIDGE_ADDRESS as `0x${string}`,
+    USDT: (process.env.NEXT_PUBLIC_USDT_ADDRESS as `0x${string}`) || '0xdB631831f9007501ddC20A1714356146ef5aAa0b',
+    FIAT_BRIDGE: (process.env.NEXT_PUBLIC_FIAT_BRIDGE_ADDRESS as `0x${string}`) || '0xa6daB3779c9A66aE35a7da1bf3E6850f099256A1',
 } as const;
 
 // Supported tokens for Ethereum
@@ -162,24 +162,18 @@ export const ETHEREUM_TOKENS = {
     // Add more tokens as needed
 } as const;
 
-// Chain configuration for Morph
+// Chain configuration (defaults to Mantle Sepolia testnet 5003)
 export const ETHEREUM_CHAIN_CONFIG = {
-    chainId: parseInt(process.env.NEXT_PUBLIC_CHAIN_ID || '2810'), // Default to Morph Holesky
-    rpcUrl: process.env.NEXT_PUBLIC_RPC_URL || 'https://rpc-quicknode-holesky.morphl2.io',
+    chainId: parseInt(process.env.NEXT_PUBLIC_CHAIN_ID || '5003'),
+    rpcUrl: process.env.NEXT_PUBLIC_RPC_URL || 'https://rpc.sepolia.mantle.xyz',
 } as const;
 
-// Morph chain information
-export const MORPH_CHAINS = {
-    MAINNET: {
-        id: 2818,
-        name: 'Morph Mainnet',
-        rpcUrl: 'https://rpc-quicknode.morphl2.io',
-        explorer: 'https://explorer.morphl2.io',
-    },
-    HOLESKY: {
-        id: 2810,
-        name: 'Morph Holesky',
-        rpcUrl: 'https://rpc-quicknode-holesky.morphl2.io',
-        explorer: 'https://explorer-holesky.morphl2.io',
+// Optional: Known chains info (kept for reference)
+export const KNOWN_CHAINS = {
+    MANTLE_SEPOLIA: {
+        id: 5003,
+        name: 'Mantle Sepolia',
+        rpcUrl: 'https://rpc.sepolia.mantle.xyz',
+        explorer: 'https://sepolia.mantlescan.xyz',
     }
 } as const;

@@ -41,7 +41,7 @@ export interface TransactionData {
 
 export interface SuggestedAction {
     id: string;
-    type: 'confirm_fiat' | 'connect_wallet' | 'approve_token' | 'check_portfolio' | 'market_rates' | 'learn_more' | 'cancel';
+    type: 'confirm_fiat' | 'connect_wallet' | 'approve_token' | 'check_portfolio' | 'market_rates' | 'learn_more' | 'cancel' | 'ccip_bridge';
     label: string;
     data?: Record<string, unknown>;
     priority?: boolean;
@@ -64,7 +64,7 @@ export interface UserPreferences {
 }
 
 export interface AIAnalysisResult {
-    intent: 'fiat_conversion' | 'query' | 'portfolio' | 'technical_support' | 'unknown';
+    intent: 'fiat_conversion' | 'ccip_bridge' | 'query' | 'portfolio' | 'technical_support' | 'unknown';
     confidence: number;
     extractedData: Partial<TransactionData>;
     requiredQuestions: string[];

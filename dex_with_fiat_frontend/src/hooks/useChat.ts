@@ -39,12 +39,14 @@ const useChat = () => {
             return [
                 { id: 'portfolio', type: 'check_portfolio' as const, label: 'Check Portfolio' },
                 { id: 'convert', type: 'confirm_fiat' as const, label: 'Convert to Fiat' },
+                { id: 'bridge', type: 'ccip_bridge' as const, label: 'Bridge Tokens (CCIP)' },
                 { id: 'rates', type: 'market_rates' as const, label: 'Market Rates' }
             ];
         } else {
             return [
                 { id: 'connect', type: 'connect_wallet' as const, label: 'Connect Wallet' },
                 { id: 'convert', type: 'confirm_fiat' as const, label: 'Convert to Fiat' },
+                { id: 'bridge', type: 'ccip_bridge' as const, label: 'Bridge Tokens (CCIP)' },
                 { id: 'learn', type: 'learn_more' as const, label: 'How it Works' }
             ];
         }
@@ -378,11 +380,16 @@ function generateSuggestedActions(
         const hasConversionKeywords = ['convert', 'cash', 'fiat', 'bank', 'withdraw', 'sell'].some(keyword =>
             content.includes(keyword)
         );
+        const hasBridgeKeywords = ['bridge', 'cross-chain', 'ccip', 'send to', 'move to', 'transfer to'].some(k => content.includes(k));
 
         if (hasConversionKeywords) {
             actions.push(
                 { id: 'start_conversion', type: 'confirm_fiat' as const, label: 'Start Conversion' },
                 { id: 'market_info', type: 'market_rates' as const, label: 'Market Info' }
+            );
+        } else if (hasBridgeKeywords) {
+            actions.push(
+                { id: 'open_bridge', type: 'ccip_bridge' as const, label: 'Open CCIP Bridge', priority: true }
             );
         } else {
             actions.push(
@@ -395,6 +402,11 @@ function generateSuggestedActions(
 
             actions.push({ id: 'learn_process', type: 'learn_more' as const, label: 'Learn Process' });
         }
+    }
+
+    if (analysis.intent === 'ccip_bridge') {
+        actions.push({ id: 'open_bridge', type: 'ccip_bridge' as const, label: 'Open CCIP Bridge', priority: true });
+        if (!isConnected) actions.push({ id: 'connect_wallet_for_bridge', type: 'connect_wallet' as const, label: 'Connect Wallet' });
     }
 
     if (analysis.intent === 'technical_support') {
